@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbee360 — Proposta Pizzaria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800;900&display=swap');
+
+        * { box-sizing: border-box; }
+        html { font-size: 20px; }
+        body { font-family: 'Urbanist', sans-serif; background-color: #ffffff; color: #1a1a1a; margin: 0; overflow: hidden; }
+
+        .slide {
+            display: none;
+            position: relative;
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            padding: 0.75rem 2rem;
+            padding-top: 4rem;
+            padding-bottom: 2.5rem;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            background-color: #ffffff;
+        }
+        .slide.active { display: flex; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Two-col layout: content left, image right */
+        .slide-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            width: 92%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .slide-inner {
+                flex-direction: row;
+                align-items: center;
+                gap: 3rem;
+            }
+            .slide-content { flex: 1.1; }
+            .slide-illus   { flex: 0.9; display: flex; justify-content: center; align-items: center; }
+        }
+        .slide-illus img {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            border-radius: 1.5rem;
+            object-fit: contain;
+        }
+        @media (min-width: 1024px) {
+            .slide-illus img { max-width: 580px; }
+            html { font-size: 21px; }
+        }
+        @media (min-width: 1440px) { html { font-size: 23px; } }
+
+        /* Capa: centered single column */
+        .slide-capa .slide-inner { flex-direction: column; text-align: center; }
+        .slide-capa .slide-illus img { max-width: 350px; }
+        @media (min-width: 768px) {
+            .slide-capa .slide-inner { flex-direction: row; text-align: left; }
+            .slide-capa .slide-illus img { max-width: 560px; }
+        }
+
+        /* Cards */
+        .card { background: #f8f8f8; border: 1px solid #ebebeb; border-radius: 1.25rem; padding: 1.25rem; }
+        .card-red    { background: #fff5f5; border-color: #fca5a5; }
+        .card-amber  { background: #fffbeb; border-color: #fcd34d; }
+        .card-green  { background: #f0fdf4; border-color: #86efac; }
+        .card-blue   { background: #eff6ff; border-color: #93c5fd; }
+
+        /* Badge */
+        .badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .badge-red    { background: #fee2e2; color: #b91c1c; }
+        .badge-amber  { background: #fef3c7; color: #92400e; }
+        .badge-green  { background: #dcfce7; color: #15803d; }
+        .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+
+        /* Highlight */
+        .highlight { background: linear-gradient(135deg, #fff1f2, #fff7ed); border: 2px solid #fca5a5; border-radius: 1.25rem; }
+
+        /* Feature item */
+        .feat { display: flex; align-items: flex-start; gap: 0.75rem; text-align: left; }
+        .feat-icon { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+
+        /* Stat */
+        .stat { border-radius: 1.25rem; padding: 1.25rem; text-align: center; }
+
+        /* Nav */
+        .nav-btn {
+            background: #f3f4f6; border: 1px solid #d1d5db;
+            padding: 0.7rem; border-radius: 1rem;
+            transition: all 0.2s; color: #374151; cursor: pointer;
+        }
+        .nav-btn:hover { background: #e5e7eb; transform: scale(1.05); border-color: #ef4444; }
+
+        @media (min-width: 768px) { .card { padding: 1.25rem 1.5rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- Logo Fixo -->
+    <div class="fixed top-4 left-4 md:top-6 md:left-8 z-50">
+        <img src="logo.png" alt="Orbee360 Logo" class="h-10 w-10 md:h-14 md:w-14 object-contain drop-shadow-md">
+    </div>
+
+    <!-- ===== SLIDE 1: CAPA ===== -->
+    <div class="slide slide-capa active" id="slide1">
+        <div class="slide-inner">
+            <div class="slide-content space-y-5">
+                <div class="badge badge-red">Proposta Comercial · Orbee360</div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight text-gray-900">
+                    Sua Pizzaria no<br>
+                    <span class="text-red-500">Topo do Google</span>
+                </h1>
+                <p class="text-xl text-gray-600 font-semibold">Sabor que se vê. Confiança que se vende.</p>
+                <div class="h-1 w-16 bg-red-500 rounded-full"></div>
+                <p class="text-lg text-gray-500 leading-relaxed">
+                    Estratégias de Reputação Digital e Posicionamento com a <strong class="text-gray-800">Orbee360</strong>
+                </p>
+                <div class="flex flex-wrap items-center gap-4 text-base text-gray-400 pt-2">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-user text-red-400"></i> André Sugai</span>
+                    <a href="https://orbee360.com.br" target="_blank" class="flex items-center gap-1.5 hover:text-red-500 transition">
+                        <i class="fa-solid fa-globe text-red-400"></i> orbee360.com.br
+                    </a>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide1.png" alt="Pizzaria no topo do Google">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 2: O DESAFIO ===== -->
+    <div class="slide" id="slide2">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-red">O Desafio</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
+                    O <span class="text-red-500">"Onde Comer?"</span><br>que você está perdendo
+                </h2>
+                <div class="stat bg-red-50 border-2 border-red-200">
+                    <p class="text-5xl md:text-6xl font-black text-red-500">90%</p>
+                    <p class="text-base text-gray-700 mt-2 font-semibold">dos clientes buscam <em>"Pizzaria próxima a mim"</em> antes de decidir</p>
+                </div>
+                <div class="highlight p-4 flex items-start gap-3">
+                    <span class="text-2xl mt-0.5">⚡</span>
+                    <p class="text-base font-semibold text-gray-800 leading-relaxed">
+                        Ter uma boa pizza não basta — é preciso parecer a
+                        <span class="text-red-500">melhor escolha no Google</span>.
+                    </p>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide2.png" alt="Antes e depois do perfil Google">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 3: QUEM É A ORBEE360 ===== -->
+    <div class="slide" id="slide3">
+        <div class="slide-inner">
+            <div class="slide-illus">
+                <img src="logo.png" alt="Orbee360 Logo">
+            </div>
+            <div class="slide-content space-y-4">
+                <div class="badge badge-blue">Sobre nós</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    Quem é a <span class="text-red-500">Orbee360?</span>
+                </h2>
+                <div class="card text-left space-y-2">
+                    <div class="feat-icon bg-red-100">🏆</div>
+                    <h3 class="font-bold text-base text-gray-900">Nossa especialidade</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Somos uma agência focada em <strong class="text-gray-800">Reputação Digital</strong> e especialistas certificados pelo Google.
+                    </p>
+                </div>
+                <div class="card text-left space-y-2">
+                    <div class="feat-icon bg-blue-100">🗺️</div>
+                    <h3 class="font-bold text-base text-gray-900">O que fazemos</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Cuidamos do seu <strong class="text-gray-800">Perfil da Empresa no Google</strong> de ponta a ponta, garantindo que sua vitrine digital seja impecável.
+                    </p>
+                </div>
+                <div class="highlight p-3 flex items-center gap-3">
+                    <span class="text-2xl">🍕</span>
+                    <p class="text-sm text-gray-700 font-medium">Seu foco é a pizza perfeita. O nosso é colocar você em <span class="text-red-500 font-bold">1º no bairro</span>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 4: DIAGNÓSTICO ===== -->
+    <div class="slide" id="slide4">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-amber">Diagnóstico &amp; Tecnologia</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    Sem achismos.<br><span class="text-amber-500">Dados reais.</span>
+                </h2>
+                <div class="card card-amber text-left">
+                    <div class="flex items-start gap-3">
+                        <span class="text-3xl flex-shrink-0">🔬</span>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            Utilizamos <strong class="text-gray-900">ferramentas exclusivas</strong> que mostram a pontuação real do seu estabelecimento perante os algoritmos do Google.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="feat"><div class="feat-icon bg-amber-100 flex-shrink-0">🎯</div><div><h4 class="font-bold text-sm text-gray-900">Identificamos o problema</h4><p class="text-gray-500 text-xs">O que impede você de aparecer em 1º lugar.</p></div></div>
+                    <div class="feat"><div class="feat-icon bg-green-100 flex-shrink-0">📊</div><div><h4 class="font-bold text-sm text-gray-900">Mostramos a solução</h4><p class="text-gray-500 text-xs">Plano de ação claro e mensurável.</p></div></div>
+                    <div class="feat"><div class="feat-icon bg-blue-100 flex-shrink-0">⚙️</div><div><h4 class="font-bold text-sm text-gray-900">Executamos para você</h4><p class="text-gray-500 text-xs">Nossa equipe cuida de tudo.</p></div></div>
+                    <div class="feat"><div class="feat-icon bg-red-100 flex-shrink-0">🚀</div><div><h4 class="font-bold text-sm text-gray-900">Resultados visíveis</h4><p class="text-gray-500 text-xs">Evolução acompanhada em tempo real.</p></div></div>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide4.png" alt="Robô analisando dados">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 5: NOTA MÁXIMA ===== -->
+    <div class="slide" id="slide5">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-green">Operação Nota Máxima</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    Ações <span class="text-green-600">diárias</span> para dominar o Google
+                </h2>
+                <div class="space-y-3">
+                    <div class="card card-green text-left flex items-start gap-3">
+                        <span class="text-2xl flex-shrink-0">📸</span>
+                        <div><h3 class="font-bold text-sm text-gray-900">Publicações Diárias</h3><p class="text-gray-500 text-xs leading-relaxed">Fotos de dar água na boca e promoções atualizadas, mantendo o perfil ativo.</p></div>
+                    </div>
+                    <div class="card card-green text-left flex items-start gap-3">
+                        <span class="text-2xl flex-shrink-0">💬</span>
+                        <div><h3 class="font-bold text-sm text-gray-900">Interação Total</h3><p class="text-gray-500 text-xs leading-relaxed">Respondemos <strong class="text-green-700">100% das avaliações</strong> — positivas e negativas.</p></div>
+                    </div>
+                    <div class="card card-green text-left flex items-start gap-3">
+                        <span class="text-2xl flex-shrink-0">🤖</span>
+                        <div><h3 class="font-bold text-sm text-gray-900">Conteúdo com IA</h3><p class="text-gray-500 text-xs leading-relaxed">Imagens e vídeos profissionais com Inteligência Artificial.</p></div>
+                    </div>
+                </div>
+                <div class="highlight p-3 flex items-center gap-3">
+                    <span class="text-xl">⭐</span>
+                    <p class="text-sm text-gray-800 font-semibold">Perfis consistentes recebem <span class="text-green-600">até 5x mais</span> visualizações.</p>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide5.png" alt="Fluxo de publicações">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 6: CHIP NFC ===== -->
+    <div class="slide" id="slide6">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-amber">Surpreenda seu cliente</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    Chip de Avaliação:<br>
+                    <span class="text-amber-500">Mais ⭐ em segundos!</span>
+                </h2>
+                <div class="card card-amber text-left">
+                    <div class="flex items-start gap-3">
+                        <span class="text-3xl flex-shrink-0">📲</span>
+                        <div class="space-y-2">
+                            <p class="text-gray-700 text-sm leading-relaxed">Entregamos <strong class="text-gray-900">chips de aproximação</strong> para usar na maquininha de cartão.</p>
+                            <p class="text-gray-600 text-sm">O cliente encosta o celular e cai <strong class="text-amber-600">diretamente na página de avaliação</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="stat bg-amber-50 border border-amber-200">
+                        <p class="text-3xl font-black text-amber-500">+⭐⭐⭐⭐⭐</p>
+                        <p class="text-xs text-gray-600 mt-1 font-medium">Reviews positivos rápidos</p>
+                    </div>
+                    <div class="stat bg-red-50 border border-red-200">
+                        <p class="text-4xl font-black text-red-500">#1</p>
+                        <p class="text-xs text-gray-600 mt-1 font-medium">Autoridade no ranking local</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide6.png" alt="Motoboy entregando pizza com chip NFC">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 7: TOUR 360 ===== -->
+    <div class="slide" id="slide7">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-blue">Experiência Imersiva</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    Tour Virtual <span class="text-blue-500">360°</span><br>no Google
+                </h2>
+                <div class="card card-blue text-left">
+                    <div class="flex items-start gap-3">
+                        <span class="text-3xl flex-shrink-0">🌐</span>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            Deixe o cliente <strong class="text-gray-900">conhecer seu salão</strong> antes de sair de casa. Realizamos o <strong class="text-blue-600">Tour Virtual 360° oficial para o Google</strong>.
+                        </p>
+                    </div>
+                </div>
+                <div class="stat bg-blue-50 border-2 border-blue-200">
+                    <p class="text-5xl font-black text-blue-500">2x</p>
+                    <p class="text-base text-gray-700 mt-1 font-semibold">mais interesse, cliques para rota e ligações</p>
+                    <p class="text-xs text-gray-400 mt-1">em perfis com fotos profissionais e tour 360°</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-left">
+                    <div class="feat"><div class="feat-icon bg-blue-100 flex-shrink-0">🏠</div><p class="text-sm text-gray-600">Cliente vê o ambiente antes de decidir onde jantar.</p></div>
+                    <div class="feat"><div class="feat-icon bg-blue-100 flex-shrink-0">📍</div><p class="text-sm text-gray-600">Diferencial imediato frente a concorrentes.</p></div>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <video src="360.mp4" autoplay loop muted playsinline style="width: 100%; max-width: 520px; border-radius: 1.5rem;"></video>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 8: RESULTADOS ===== -->
+    <div class="slide" id="slide8">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-green">Transparência &amp; Resultados</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    Você acompanha <span class="text-green-600">tudo</span>.
+                </h2>
+                <div class="card card-green text-left">
+                    <div class="flex items-start gap-3">
+                        <span class="text-3xl flex-shrink-0">📊</span>
+                        <div>
+                            <h3 class="font-bold text-base text-gray-900 mb-1">Relatório Mensal Completo</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Dados reais de quantas pessoas <strong class="text-gray-800">viram</strong>, <strong class="text-gray-800">ligaram</strong> e <strong class="text-gray-800">pediram rota</strong> para sua pizzaria.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="stat bg-gray-50 border border-gray-200"><span class="text-2xl">👁️</span><p class="font-bold text-gray-900 text-sm mt-1">Visualizações</p></div>
+                    <div class="stat bg-gray-50 border border-gray-200"><span class="text-2xl">📞</span><p class="font-bold text-gray-900 text-sm mt-1">Ligações</p></div>
+                    <div class="stat bg-gray-50 border border-gray-200"><span class="text-2xl">🗺️</span><p class="font-bold text-gray-900 text-sm mt-1">Rotas GPS</p></div>
+                </div>
+                <div class="highlight p-3 flex items-start gap-3">
+                    <span class="text-2xl">🎁</span>
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-widest text-amber-600 mb-0.5">Bônus — Plano 6 Meses</p>
+                        <p class="text-sm text-gray-800 font-semibold">Site profissional com <strong>hospedagem gratuita</strong> inclusa.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide8.png" alt="Dashboard de resultados">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 9: INVESTIMENTO ===== -->
+    <div class="slide" id="slide9">
+        <div class="slide-inner">
+            <div class="slide-content space-y-4">
+                <div class="badge badge-amber">Investimento</div>
+                <h2 class="text-2xl md:text-4xl font-black text-gray-900">
+                    O seu plano para o <span class="text-amber-500">Topo</span>
+                </h2>
+                <!-- Plano Semestral -->
+                <div class="relative rounded-2xl overflow-hidden border-2 border-green-400 bg-green-50 shadow-sm mt-4">
+                    <div class="bg-green-100 border-b border-green-200 px-5 py-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-green-700 font-black text-sm uppercase tracking-widest">Plano Semestral · 6 meses</p>
+                        </div>
+                        <span class="badge badge-green text-xs">⭐ Recomendado</span>
+                    </div>
+                    <div class="px-5 py-6 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+                        <div>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider mb-1">Total do Projeto</p>
+                            <p class="text-3xl font-black text-gray-900">R$ 3.300</p>
+                            <p class="text-[10px] text-gray-400 mt-1 max-w-[150px] leading-tight">Valor deve ser pago de forma integral,e pode ser dividido em até 12x no cartão. Optando pelo plano mensal o valor é de R$ 650,00.</p>
+                        </div>
+                        <div class="hidden md:block h-16 w-px bg-green-200"></div>
+                        <div class="md:hidden h-px w-full bg-green-200"></div>
+                        <div><p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Equivalente ao valor mensal de</p><p class="text-2xl font-black text-green-600">R$ 550/mês</p></div>
+                    </div>
+                    <div class="bg-green-100 px-5 py-3 flex items-center gap-3">
+                        <span class="text-xl">🎁</span><p class="text-sm text-green-700 font-semibold">Inclui Criação de Site + Hospedagem Grátis</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide9.png" alt="Plano semestral de reputação digital Orbee360">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 10: FECHAMENTO ===== -->
+    <div class="slide" id="slide10">
+        <div class="slide-inner">
+            <div class="slide-content space-y-5">
+                <h1 class="text-3xl md:text-4xl font-black leading-tight text-gray-900">
+                    Vamos <span class="text-red-500">dominar</span><br>o Google juntos?
+                </h1>
+                <p class="text-base text-gray-500 leading-relaxed">
+                    Esta apresentação e valores são válidos por 7 dias.
+                </p>
+                <div class="space-y-3">
+                    <div class="card flex items-center gap-3">
+                        <div class="feat-icon bg-green-100 flex-shrink-0">💬</div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">WhatsApp</p>
+                            <p class="font-bold text-gray-900">(11) 99531-3856 &nbsp;·&nbsp; (11) 98747-1503</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="card flex items-center gap-3">
+                            <div class="feat-icon bg-purple-100 flex-shrink-0">📱</div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Instagram</p>
+                                <p class="font-bold text-gray-900">@orbee360</p>
+                            </div>
+                        </div>
+                        <div class="card flex items-center gap-3">
+                            <div class="feat-icon bg-red-100 flex-shrink-0">🌐</div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Site</p>
+                                <a href="https://orbee360.com.br" target="_blank" class="font-bold text-red-500 hover:underline">orbee360.com.br</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 font-medium">
+                    <i class="fa-solid fa-user text-red-400 mr-1"></i> André Sugai · Orbee360
+                </p>
+            </div>
+            <div class="slide-illus">
+                <img src="illus_slide10.png" alt="Dominar o Google">
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <div class="fixed bottom-4 right-4 md:bottom-8 md:right-8 flex gap-2 md:gap-3 items-center z-50">
+        <button onclick="prevSlide()" class="nav-btn">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <div class="px-4 py-1.5 bg-white border border-gray-200 rounded-full font-bold text-gray-500 min-w-[80px] text-center text-sm shadow-sm">
+            <span id="slideCounter">1</span> / 10
+        </div>
+        <button onclick="nextSlide()" class="nav-btn" style="background:#ef4444;border-color:#ef4444;color:white;">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.classList.remove('active');
+                if (i + 1 === currentSlide) s.classList.add('active');
+            });
+            document.getElementById('slideCounter').innerText = currentSlide;
+        }
+        function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 1) { currentSlide--; updateSlide(); } }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+        let touchStartX = 0, touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const diffX = touchStartX - e.changedTouches[0].screenX;
+            const diffY = touchStartY - e.changedTouches[0].screenY;
+            if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+                if (diffX > 0) nextSlide(); else prevSlide();
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
